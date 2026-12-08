@@ -1,0 +1,14 @@
+{
+  "name": "reaction",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NEXT SHIFT 会員向け反射神経ゲーム REACTION（静的サイト・依存パッケージなし）",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050506" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>REACTION｜1,000,000 POINT CHALLENGE</title>
+    <meta name="description" content="NEXT SHIFT会員限定の反射神経ゲーム。画面が緑になった瞬間にタップ。累計100万点を超えろ。" />
+    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content="REACTION｜100万点を超えろ。" />
+    <meta property="og:description" content="NEXT SHIFT会員限定の反射神経ゲーム。累計100万点達成でプロテインをプレゼント。" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script type="module" src="assets/app.js"></script>
+  </head>
+  <body data-screen="title">
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- サウンド設定（プレイ中以外の画面の右上） -->
+    <button type="button" class="sound-btn glass" id="btn-sound" aria-label="サウンド設定" aria-expanded="false" aria-controls="sound-panel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z" />
+        <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path class="wave" d="M18.5 5.5a9 9 0 0 1 0 13" />
+        <path class="mute" d="m16 9 6 6m0-6-6 6" />
+      </svg>
+    </button>
+    <div class="sound-panel glass" id="sound-panel" role="dialog" aria-label="サウンド設定" hidden>
+      <div class="sp-row">
+        <span>BGM</span>
+        <button type="button" class="switch" id="sw-bgm" role="switch" aria-checked="false" aria-label="BGM"></button>
+      </div>
+      <input type="range" id="vol-bgm" min="0" max="100" step="5" aria-label="BGMの音量" />
+      <div class="sp-row">
+        <span>効果音</span>
+        <button type="button" class="switch" id="sw-se" role="switch" aria-checked="false" aria-label="効果音"></button>
+      </div>
+      <input type="range" id="vol-se" min="0" max="100" step="5" aria-label="効果音の音量" />
+      <p class="sp-note">最初のタップで音が出ます。iPhoneは消音モード中は鳴らない場合があります。</p>
+      <button type="button" class="btn-ghost sp-close" id="btn-sound-close">閉じる</button>
+    </div>
+
+    <!-- ========== TITLE ========== -->
+    <section id="title" class="screen" aria-labelledby="title-h">
+      <header class="brand">
+        <svg class="logo" width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ns-metal" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#ffffff" /><stop offset="0.5" stop-color="#9aa0a7" /><stop offset="1" stop-color="#f1f2f4" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" stroke="url(#ns-metal)" stroke-width="1.2" />
+          <path d="M15 44 H25 V36 H35 V28 H45 V20" stroke="url(#ns-metal)" stroke-width="2.4" stroke-linecap="square" />
+          <path d="M40 20 H49 V29" stroke="#fff" stroke-width="2.4" stroke-linecap="square" />
+        </svg>
+        <span class="wordmark">NEXT SHIFT</span>
+      </header>
+
+      <div class="hero">
+        <p class="kicker">1,000,000 POINT CHALLENGE</p>
+        <h1 id="title-h" class="game-title text-metal">REACTION</h1>
+        <p class="catch">100万点を超えろ。</p>
+      </div>
+
+      <div class="glass progress-card">
+        <div class="progress-head">
+          <span class="label">累計スコア</span>
+          <span class="label mono" id="t-percent">0%</span>
+        </div>
+        <p class="total mono"><span id="t-total">0</span><small> / 1,000,000</small></p>
+        <div class="bar" role="progressbar" aria-label="100万点までの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="t-bar">
+          <span id="t-bar-fill"></span>
+        </div>
+        <dl class="stats">
+          <div><dt>最高点</dt><dd class="mono" id="t-best">-</dd></div>
+          <div><dt>最速</dt><dd class="mono" id="t-bestms">-</dd></div>
+          <div><dt>プレイ</dt><dd class="mono" id="t-plays">0</dd></div>
+        </dl>
+      </div>
+
+      <button type="button" class="btn-silver btn-start" id="btn-start">START</button>
+
+      <button type="button" class="btn-ghost" id="btn-show-clear" hidden>達成証明を見る</button>
+
+      <details class="rules glass">
+        <summary>遊び方・得点</summary>
+        <ol>
+          <li>STARTを押すと待機画面になります。</li>
+          <li>画面が<b class="green">緑</b>になった瞬間に、画面のどこでもタップ。合図のタイミングは毎回バラバラ。</li>
+          <li>1ゲーム10ラウンド。ミス3回でもゲーム終了。</li>
+        </ol>
+        <ul>
+          <li>成功：50点 ＋ 速度ボーナス（最大150点・速いほど高得点）</li>
+          <li>連続成功でコンボ倍率アップ（最大×2.0）</li>
+          <li>緑になる前のタップ・速すぎるタップ（0.1秒未満）は<b>フライング</b></li>
+          <li>1秒以内にタップできなければ<b>時間切れ</b></li>
+          <li>ミスするとコンボはリセット、そのラウンドは0点</li>
+        </ul>
+        <p class="note">1ゲームの最高は3,400点。毎回のスコアが累計され、<b>累計100万点</b>を超えると達成です。達成者には運営からお好きなプロテインを1つプレゼント（NEXT SHIFT会員限定）。</p>
+        <p class="note" id="storage-note">記録はこの端末のブラウザ内に保存されます。</p>
+      </details>
+    </section>
+
+    <!-- ========== PLAY ========== -->
+    <section id="play" class="screen" aria-label="ゲーム画面" data-phase="ready">
+      <div class="hud">
+        <div><span class="hud-k">ROUND</span><span class="hud-v mono" id="h-round">1/10</span></div>
+        <div><span class="hud-k">SCORE</span><span class="hud-v mono" id="h-score">0</span></div>
+        <div><span class="hud-k">COMBO</span><span class="hud-v mono" id="h-combo">-</span></div>
+        <div><span class="hud-k">MISS</span><span class="hud-v mono" id="h-miss">○○○</span></div>
+      </div>
+      <div class="pad" id="pad" role="button" aria-live="assertive" tabindex="0">
+        <p class="pad-main" id="pad-main">READY</p>
+        <p class="pad-sub" id="pad-sub">画面が緑になったらタップ</p>
+      </div>
+      <button type="button" class="quit" id="btn-quit" aria-label="ゲームをやめてトップへ戻る">やめる</button>
+    </section>
+
+    <!-- ========== RESULT ========== -->
+    <section id="result" class="screen" aria-labelledby="result-h">
+      <p class="kicker">RESULT</p>
+      <h2 id="result-h" class="sr-only">結果</h2>
+      <p class="badge" id="r-newbest" hidden>NEW BEST</p>
+      <p class="r-score mono text-metal" id="r-score">0</p>
+      <p class="r-gain">累計に <b class="mono" id="r-gain">+0</b></p>
+
+      <dl class="glass r-detail">
+        <div><dt>成功</dt><dd class="mono" id="r-hits">-</dd></div>
+        <div><dt>平均反応</dt><dd class="mono" id="r-avg">-</dd></div>
+        <div><dt>最速反応</dt><dd class="mono" id="r-best">-</dd></div>
+        <div><dt>最大コンボ</dt><dd class="mono" id="r-combo">-</dd></div>
+        <div><dt>フライング</dt><dd class="mono" id="r-flying">-</dd></div>
+        <div><dt>時間切れ</dt><dd class="mono" id="r-timeout">-</dd></div>
+      </dl>
+
+      <div class="glass progress-card compact">
+        <div class="progress-head">
+          <span class="label">累計スコア</span>
+          <span class="label mono" id="r-percent">0%</span>
+        </div>
+        <p class="total mono"><span id="r-total">0</span><small> / 1,000,000</small></p>
+        <div class="bar" aria-hidden="true"><span id="r-bar-fill"></span></div>
+        <p class="remain" id="r-remain"></p>
+      </div>
+
+      <button type="button" class="btn-silver btn-start" id="btn-again">もう一度</button>
+      <button type="button" class="btn-ghost" id="btn-top">トップへ</button>
+    </section>
+
+    <!-- ========== CLEAR (100万点達成) ========== -->
+    <section id="clear" class="screen" aria-labelledby="clear-h">
+      <p class="kicker">1,000,000 POINT CHALLENGE</p>
+      <h2 id="clear-h" class="clear-title">CHALLENGE<br /><span class="green">CLEAR</span></h2>
+      <p class="catch">100万点、突破。</p>
+
+      <figure class="cert">
+        <img id="cert-img" alt="100万点達成証明の画像" width="1080" height="1350" />
+        <figcaption>画像を長押しでも保存できます</figcaption>
+      </figure>
+
+      <button type="button" class="btn-silver btn-start" id="btn-save">達成証明を保存</button>
+      <p class="save-msg" id="save-msg" role="status"></p>
+
+      <div class="glass prize">
+        <p class="prize-tag">MEMBER ONLY</p>
+        <h3 id="p-item"></h3>
+        <p class="prize-lead" id="p-member"></p>
+        <ol id="p-steps"></ol>
+        <a class="btn-ghost" id="p-link" href="#" target="_blank" rel="noopener" hidden></a>
+        <ul class="prize-notes" id="p-notes"></ul>
+      </div>
+
+      <button type="button" class="btn-ghost" id="btn-clear-top">トップへ</button>
+    </section>
+
+    <noscript><p class="noscript">このゲームを遊ぶには JavaScript を有効にしてください。</p></noscript>
+  </body>
+</html>
