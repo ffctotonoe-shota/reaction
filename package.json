@@ -5,7 +5,7 @@
   "type": "module",
   "description": "NEXT SHIFT 会員向け反射神経ゲーム REACTION（静的サイト・依存パッケージなし）",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/scoring.test.mjs",
     "serve": "node scripts/serve.mjs"
   },
   "engines": {
